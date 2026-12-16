@@ -1,21 +1,29 @@
-# D2C Profitability, Marketing Efficiency & RTO Impact Analysis (SQL + Power BI)
+# D2C profitability
 
-## 📌 Project Overview
+![+188K to −24K 12% of orders came back.](https://raw.githubusercontent.com/DipankarBagade/DipankarBagade/main/cards/21.svg)
 
-This project presents an end-to-end profitability analysis of a Direct-to-Consumer (D2C) business by integrating sales, marketing, cost, and logistics data within a unified analytical framework.
+[Inspect the SQL](sql/05_rto_analysis.sql) · [Power BI report](dashboard/dashboard.pbix) · [Load the data](data_loading_instructions.md)
 
-The objective was to evaluate:
+## How it works
 
-* Contribution margins (CM1 & CM2)
-* Marketing efficiency and spend normalization
-* Operational leakage through Return-to-Origin (RTO)
-* True business profitability under real-world constraints
+```mermaid
+flowchart LR
+    A["Orders and costs"] --> B["Join delivery records"] --> C["Adjust contribution"] --> D["Power BI"]
+```
 
-The analysis combines structured SQL modeling in PostgreSQL with executive dashboard visualization in Power BI.
+## What changed the decision?
 
----
+The model counts **1.85M in revenue** before the delivery adjustment. At a 12% return-to-origin rate, the model loses 212K of contribution. I would investigate failed deliveries before raising the acquisition budget.
 
-## 🛠 Tech Stack
+| Contribution | Before delivery adjustment | After delivery adjustment |
+| --- | ---: | ---: |
+| After marketing | +188K | −24K |
+
+### Reproduce the analysis
+
+Follow the loading guide above. Run the scripts in [sql](sql) in numerical order. Compare [CM2](sql/04_cm1_cm2.sql) with [adjusted CM2](sql/05_rto_analysis.sql). The adjustment recognises revenue only for delivered orders while retaining product, packaging and shipping costs.
+
+## Tech Stack
 
 * **PostgreSQL** — Data modeling and financial analysis
 * **SQL** — Contribution and operational logic
@@ -24,7 +32,7 @@ The analysis combines structured SQL modeling in PostgreSQL with executive dashb
 
 ---
 
-## 📊 Business Metrics Modeled
+## Business Metrics Modeled
 
 ### Revenue Layer
 
@@ -52,70 +60,8 @@ The analysis combines structured SQL modeling in PostgreSQL with executive dashb
 
 ---
 
-## 🔍 Key Results
 
-| Metric                | Value |
-| --------------------- | ----- |
-| Total Revenue         | 1.85M |
-| CM1                   | 566K  |
-| CM2 (After Marketing) | 188K  |
-| RTO Rate              | 12%   |
-| RTO-Adjusted CM2      | -24K  |
+## Related investigations
 
----
-
-## 🚨 Critical Insight
-
-Although the business demonstrates strong product-level margins (CM1), a 12% RTO rate completely eliminates profitability at the CM2 level.
-
-The analysis reveals that operational efficiency — not marketing scale — is the primary profitability lever.
-
-Reducing delivery failure by even a small margin would restore positive contribution.
-
----
-
-## 🧠 Analytical Approach
-
-1. Built relational schema across orders, costs, ads, and logistics tables.
-2. Validated revenue consistency and cross-dataset alignment.
-3. Identified scale mismatch between ads revenue and transactional revenue.
-4. Applied marketing spend normalization using scaling factor.
-5. Calculated CM1 and CM2 contribution margins.
-6. Modeled RTO-adjusted profitability using conditional revenue logic.
-7. Delivered executive-ready Power BI dashboard.
-
----
-
-## 📁 Project Structure
-
-```
-d2c_project/
-│
-├── data_raw/
-├── sql/
-├── dashboard/
-│   └── d2c_profitability_dashboard.pbix
-├── insights/
-├── data_loading_instructions.md
-└── README.md
-```
-
----
-
-
-## 💡 What This Project Demonstrates
-
-* Cross-dataset reconciliation
-* Contribution margin modeling (CM1 / CM2)
-* Marketing normalization logic
-* Operational sensitivity analysis
-* Executive-level KPI storytelling
-* End-to-end analytics workflow
-
----
-
-## 🎯 Business Recommendation
-
-Prioritize reduction in RTO rate before scaling marketing spend.
-Operational improvements offer the highest leverage for restoring sustainable profitability.
-
+- [Reconcile payments and refunds](frido-work-samples/d2c-payment-reconciliation)
+- [Investigate dispatch delays and SKU availability](frido-work-samples/d2c-sku-dispatch-analytics)
